@@ -20,7 +20,7 @@ import render
 import shape.{type Path}
 
 /// App's public address (problem 13)
-pub const public_url = "https://github.com/jhussahara/animator.git"
+pub const public_url = "https://github.com/jhussahara/animator"
 
 /// Set to True if you would like your app's URL included in the course gallery.
 pub const include_app_in_gallery = False
