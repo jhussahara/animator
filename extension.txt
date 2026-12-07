@@ -1,0 +1,36 @@
+Extension: Color, Curves, and Filled Shapes !!!!! C: 
+
+My extension lets draw functions choose their own colors and draw curved and
+filled shapes, all animated the same way lines are. I didn't change Point, Line,
+or Path. Instead I added new Shape variants that go inside a Path, so the timing
+and thickness work exactly as before:
+
+- ColorLine(start, end, color): a straight line in a chosen color.
+- Circle(center, radius, color): a circle outline that sweeps itself in clockwise
+  over the Path's time window.
+- Arc(center, radius, start_angle, end_angle, color): part of a circle, with
+  angles in degrees (0 points right, angles grow clockwise). It sweeps from the
+  start angle to the end angle, so negative sweeps draw counterclockwise.
+- Disc(center, radius, color): a filled circle that grows like a pie wedge.
+- Polygon(points, color): a filled polygon through a list of 3 or more Points. It
+  closes automatically, and its fill grows as a fan while its outline is drawn.
+
+Colors are records: Color(r, g, b) with channels from 0 to 255 (clamped), or
+Hue(h), a vivid color at angle h on the color wheel (0 red, 120 green, 240 blue,
+wrapping every 360), which makes rainbows easy, for example Hue(i * 30).
+
+Since the language only has Ints, I also added two built-ins, sin(angle, scale)
+and cos(angle, scale), which return scale times the sine or cosine of an angle in
+degrees, rounded. Point(cos(a, 200), sin(a, 200)) is a point on a circle of
+radius 200, which makes stars, flowers, and regular polygons possible.
+
+Plain Line still uses the app's default color, so all the original drawings look
+the same. A new "sunflower" example shows rainbow polygon petals, a filled disc,
+a circle outline, and a ring of arcs, and the shape slider changes the petal count.
+Bad input (a Polygon with fewer than 3 points, a radius that isn't positive, or a
+color that isn't a Color or Hue) shows an error instead of crashing.
+
+Files changed: shape.gleam (new variants), evaluator.gleam (constructor table),
+drawing.gleam (converting values to shapes and colors), render.gleam (turning
+circles and arcs into points), canvas.mjs (filling), builtins.gleam (sin and cos),
+geometry.gleam and geometry_ffi.mjs (trigonometry), and examples.gleam.
