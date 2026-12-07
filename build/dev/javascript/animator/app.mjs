@@ -118,7 +118,7 @@ const default_code = "fn draw(shape_slider: Int) -> List(Path) {\n  [Path(Line(P
 /**
  * App's public address (problem 13)
  */
-export const public_url = "https://github.com/jhussahara/animator";
+export const public_url = "https://jhussahara.github.io/animator/";
 
 /**
  * Set to True if you would like your app's URL included in the course gallery.
