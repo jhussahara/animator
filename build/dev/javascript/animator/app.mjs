@@ -116,9 +116,9 @@ export const Msg$isToggleCode = (value) => value instanceof ToggleCode;
 const default_code = "fn draw(shape_slider: Int) -> List(Path) {\n  [Path(Line(Point(0, 0), Point(100, 100)), 0, 10, 2)]\n}\n";
 
 /**
- * App's public address
+ * App's public address (problem 13)
  */
-export const public_url = "";
+export const public_url = "https://github.com/jhussahara/animator.git";
 
 /**
  * Set to True if you would like your app's URL included in the course gallery.
@@ -126,7 +126,7 @@ export const public_url = "";
 export const include_app_in_gallery = false;
 
 /**
- * link to video (Problem 14)
+ * link to video (problem 14)
  */
 export const video_url = "";
 
@@ -571,10 +571,10 @@ export function main() {
       "Pattern match failed, no pattern matched the value.",
       {
         value: $,
-        start: 8257,
-        end: 8306,
-        pattern_start: 8268,
-        pattern_end: 8273
+        start: 8312,
+        end: 8361,
+        pattern_start: 8323,
+        pattern_end: 8328
       }
     )
   }
